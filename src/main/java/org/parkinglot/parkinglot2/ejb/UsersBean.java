@@ -1,15 +1,18 @@
 package org.parkinglot.parkinglot2.ejb;
 
+import jakarta.inject.Inject;
+import org.parkinglot.parkinglot2.entities.UserGroup;
+import java.util.Collection;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
 import org.parkinglot.parkinglot2.common.UserDto;
 import org.parkinglot.parkinglot2.entities.User;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
+
 
 @Stateless
 public class UsersBean {
@@ -18,6 +21,33 @@ public class UsersBean {
 
     @PersistenceContext
     EntityManager entityManager;
+
+
+    @Inject
+    PasswordBean passwordBean;
+
+    public void createUser(String username, String email, String password, Collection<String> groups) {
+        LOG.info("createUser");
+
+        User newUser = new User();
+        newUser.setUsername(username);
+        newUser.setEmail(email);
+        newUser.setPassword(passwordBean.convertToSha256(password));
+        entityManager.persist(newUser);
+
+        assignGroupsToUser(username, groups);
+    }
+
+    private void assignGroupsToUser(String username, Collection<String> groups) {
+        LOG.info("assignGroupsToUser");
+
+        for (String group : groups) {
+            UserGroup userGroup = new UserGroup();
+            userGroup.setUsername(username);
+            userGroup.setUserGroup(group);
+            entityManager.persist(userGroup);
+        }
+    }
 
     public List<UserDto> findAllUsers() {
         LOG.info("findAllUsers");
