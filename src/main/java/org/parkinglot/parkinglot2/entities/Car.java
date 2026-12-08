@@ -1,6 +1,9 @@
 package org.parkinglot.parkinglot2.entities;
 
 import jakarta.persistence.*;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.OneToOne;
 
 @Entity
 @Table(name = "cars")
@@ -26,6 +29,19 @@ public class Car {
 
     public void setOwner(User owner) {
         this.owner = owner;
+    }
+
+
+    private CarPhoto photo;
+
+
+    @OneToOne(mappedBy = "car", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    public CarPhoto getPhoto() {
+        return photo;
+    }
+
+    public void setPhoto(CarPhoto photo) {
+        this.photo = photo;
     }
 
     public String getParkingSpot() {
