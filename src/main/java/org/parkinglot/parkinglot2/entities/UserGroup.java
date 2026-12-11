@@ -1,25 +1,35 @@
 package org.parkinglot.parkinglot2.entities;
 
 import jakarta.persistence.*;
-
-import java.util.LinkedHashSet;
-import java.util.Set;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "usergroup")
 public class UserGroup {
+
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id", nullable = false)
     private Long id;
 
-
-    @Column(name = "username")
+    @NotBlank(message = "Username is required")
+    @Size(min = 2, max = 50)
+    @Column(name = "username", nullable = false, length = 50)
     private String username;
 
-
-    @Column(name = "userGroup")
+    @NotBlank(message = "User group is required")
+    @Size(min = 2, max = 50)
+    @Column(name = "userGroup", nullable = false, length = 50)
     private String userGroup;
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
 
     public String getUsername() {
         return username;
@@ -36,6 +46,4 @@ public class UserGroup {
     public void setUserGroup(String userGroup) {
         this.userGroup = userGroup;
     }
-
-
 }

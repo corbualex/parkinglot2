@@ -12,12 +12,6 @@
           <li class="nav-item">
             <a class="nav-link ${pageContext.request.requestURI.substring(pageContext.request.requestURI.lastIndexOf("/")) eq '/about.jsp' ? ' active' : ''}" aria-current="page" href="${pageContext.request.contextPath}/about.jsp">About</a>
           </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#">Link</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link disabled" aria-disabled="true">Disabled</a>
-          </li>
          <c:if test="${pageContext.request.isUserInRole('READ_USERS')}">
             <li class="nav-item">
                 <a class="nav-link" href="${pageContext.request.contextPath}/Users">Users</a>

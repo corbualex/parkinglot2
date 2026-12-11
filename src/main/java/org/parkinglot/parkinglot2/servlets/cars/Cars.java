@@ -1,4 +1,4 @@
-package org.parkinglot.parkinglot2.servlets;
+package org.parkinglot.parkinglot2.servlets.cars;
 
 import jakarta.annotation.security.DeclareRoles;
 import jakarta.inject.Inject;
@@ -13,25 +13,25 @@ import java.util.ArrayList;
 import java.util.List;
 
 @DeclareRoles({"READ_CARS", "WRITE_CARS"})
-@ServletSecurity(value = @HttpConstraint(rolesAllowed = {"READ_CARS"}),
-        httpMethodConstraints = {@HttpMethodConstraint(value = "POST", rolesAllowed = {"WRITE_CARS"})})
-
+@ServletSecurity(value = @HttpConstraint(rolesAllowed = {"READ_CARS"}))
 @WebServlet(name = "Cars", value = "/Cars")
+
 public class Cars extends HttpServlet {
+
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         List<CarDto> cars = carsBean.findAllCars();
         request.setAttribute("cars", cars);
-        request.setAttribute("numberOfFreeParkingSpots", 10);
-        request.setAttribute("activePage", "Cars");
-        request.getRequestDispatcher("/WEB-INF/pages/cars.jsp").forward(request,response);
+        request.setAttribute("numberOfFreeParkingSpots", 10 - cars.size());
+        request.getRequestDispatcher("/WEB-INF/pages/cars/cars.jsp").forward(request, response);
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String[] carIdsAsString = request.getParameterValues("car_ids");
         if (carIdsAsString != null) {
-            List<Long> carIds = new ArrayList<>();
+            List<Long> carIds = new java.util.ArrayList<>();
             for (String carIdAsString : carIdsAsString) {
                 carIds.add(Long.parseLong(carIdAsString));
             }
